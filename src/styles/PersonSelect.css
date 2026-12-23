@@ -1,0 +1,170 @@
+.person-select-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.person-select-container label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text-dark);
+  font-size: 0.85rem;
+}
+
+.person-select-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.person-select-input {
+  width: 100%;
+  padding: 0.7rem 2.2rem 0.7rem 0.85rem !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--text-dark);
+  transition: all 0.25s var(--ios-transition);
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+.person-select-input:focus {
+  outline: none;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(88, 155, 103, 0.1);
+  background: #ffffff;
+}
+
+.person-select-container.disabled .person-select-input {
+  background: var(--bg-grouped);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-color: var(--separator) !important;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  font-size: 0.8rem;
+}
+
+.btn-clear-select {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-light);
+  color: var(--text-muted);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.btn-clear-select:hover {
+  background: var(--separator);
+  color: var(--text-dark);
+}
+
+/* Dropdown Menu */
+.person-select-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1000;
+  list-style: none;
+  padding: 0.35rem 0;
+  margin: 0;
+}
+
+.person-select-option {
+  padding: 0.6rem 0.85rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: background 0.15s var(--ios-transition);
+  border-bottom: 1px solid var(--separator);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 44px;
+}
+
+.person-select-primary {
+  font-size: 0.9rem;
+}
+
+.person-select-secondary {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.person-select-option:last-child {
+  border-bottom: none;
+}
+
+.person-select-option:hover {
+  background: var(--bg-grouped);
+  color: var(--text-dark);
+}
+
+.person-select-option.selected {
+  background: rgba(88, 155, 103, 0.08);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.person-select-empty,
+.person-select-more {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.person-select-more {
+  background: var(--bg-light);
+  border-top: 0.5px solid var(--border-color);
+}
+
+/* Scrollbar styling for dropdown */
+.person-select-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.person-select-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.person-select-dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--separator);
+  border-radius: 10px;
+}
+
+.person-select-dropdown::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}

@@ -1,0 +1,389 @@
+/* Modal Overlay */
+.notable-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s var(--ios-transition) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Container */
+.notable-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalSlideUp 0.3s var(--ios-transition) forwards;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.notable-modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.06);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s var(--ios-transition);
+}
+
+.notable-modal-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notable-modal-close:hover {
+  background: rgba(0,0,0,0.15);
+  color: var(--accent-color);
+  transform: rotate(90deg);
+}
+
+.notable-modal-content {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header */
+.notable-modal-header {
+  padding: 2.5rem 2.5rem 1.5rem;
+  background: linear-gradient(180deg, #F5F5F7 0%, #ffffff 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  border-bottom: 1px solid var(--separator);
+}
+
+.notable-modal-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 4px solid #ffffff;
+  flex-shrink: 0;
+}
+
+.notable-modal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.notable-modal-header-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.notable-modal-header-info h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.notable-modal-title {
+  font-size: 1.15rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.notable-modal-dates {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.date-badge {
+  background: var(--bg-grouped);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-modal-view-tree {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 2.5rem;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(88, 155, 103, 0.25);
+}
+
+.btn-modal-view-tree:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 155, 103, 0.3);
+}
+
+/* Body */
+.notable-modal-body {
+  padding: 1.5rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.notable-section h3 {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+/* Highlight Section (Role/Job description) */
+.highlight-section {
+  background: rgba(88, 155, 103, 0.04);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--separator);
+}
+
+.highlight-section h3 {
+  border-bottom: none;
+  margin-bottom: 0.5rem;
+}
+
+.notable-description-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Biographies */
+.biography-section .notable-biography-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #333333;
+  white-space: pre-wrap;
+  margin: 0;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--separator);
+}
+
+/* Realizações */
+.achievements-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.achievements-section li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.achievements-section li::before {
+  content: '✓';
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.1rem;
+  background: rgba(88, 155, 103, 0.1);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.achievements-section li span {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+/* Relacionamentos Familiares */
+.relation-section .relation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.relation-item {
+  background: var(--bg-grouped);
+  border: 1px solid var(--separator);
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.relation-item strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Gallery inside modal */
+.notable-modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.notable-modal-gallery-item {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  border: 1px solid var(--separator);
+  transition: all 0.2s;
+}
+
+.notable-modal-gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.notable-modal-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fullscreen Gallery Overlay Specific to Notable modal */
+.notable-fullscreen-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(21, 19, 18, 0.95);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s;
+}
+
+.notable-fullscreen-overlay img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.notable-fullscreen-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s var(--ios-transition);
+}
+
+.notable-fullscreen-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.notable-fullscreen-close:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+  .notable-modal {
+    max-height: 95vh;
+  }
+  
+  .notable-modal-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    gap: 1.5rem;
+  }
+  
+  .notable-modal-dates {
+    justify-content: center;
+  }
+  
+  .btn-modal-view-tree {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  
+  .notable-modal-body {
+    padding: 1.5rem;
+  }
+}

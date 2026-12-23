@@ -1,0 +1,518 @@
+import React, { useState, useMemo, useEffect } from 'react'
+import '../styles/GenealogyTree.css'
+
+// Helper: full display name
+const fullName = (p) => [p.name, p.surname].filter(Boolean).join(' ')
+
+// ---- PersonNode: small card used inside the tree navigation view -----------
+
+function PersonNode({ person, isFocus, onClick, label }) {
+  if (!person) {
+    return (
+      <div className="person-node node-empty">
+        {label && <div className="node-label">{label}</div>}
+        <span className="node-empty-text">desconhecido</span>
+      </div>
+    )
+  }
+
+  const name      = fullName(person)
+  const birthYear = person.birthDate ? new Date(person.birthDate).getFullYear() : null
+  const deathYear = person.deathDate ? new Date(person.deathDate).getFullYear() : null
+
+  return (
+    <div
+      className={
+        'person-node' +
+        (isFocus  ? ' node-focus'     : '') +
+        (onClick  ? ' node-clickable' : '')
+      }
+      onClick={() => onClick && onClick(person)}
+      title={onClick ? ('Navegar para ' + name) : name}
+    >
+      {label && <div className="node-label">{label}</div>}
+      <div className={'node-gender-badge gender-' + (person.gender === 'F' ? 'f' : 'm')}>
+        {person.gender === 'F' ? '\u2640' : '\u2642'}
+      </div>
+      <div className="node-name">{name}</div>
+      {person.alcunha && (
+        <div className="node-alcunha">{'\u201c' + person.alcunha + '\u201d'}</div>
+      )}
+      {(birthYear || deathYear) && (
+        <div className="node-years">
+          {birthYear || '?'}{deathYear ? (' - ' + deathYear) : ''}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ---- FamilyTreeView: hierarchical view for one person ---------------------
+
+function FamilyTreeView({ person, people, onNavigate, onEdit, onDelete, onClose }) {
+  const byId = (id) => (id ? people.find(p => p.id === id) || null : null)
+
+  const father         = byId(person.fatherId)
+  const mother         = byId(person.motherId)
+  const spouse         = byId(person.spouseId)
+  const patGrandfather = byId(person.paternal_grandfatherId)
+  const patGrandmother = byId(person.paternal_grandmotherId)
+  const matGrandfather = byId(person.maternal_grandfatherId)
+  const matGrandmother = byId(person.maternal_grandmotherId)
+
+  const children = useMemo(
+    () => people.filter(p => p.fatherId === person.id || p.motherId === person.id),
+    [people, person.id]
+  )
+
+  const name       = fullName(person)
+  const formatDate = (d) => d ? new Date(d).toLocaleDateString('pt-PT') : null
+  const hasGP      = patGrandfather || patGrandmother || matGrandfather || matGrandmother
+
+  return (
+    <div className="family-tree-view">
+
+      {/* Header */}
+      <div className="tree-view-header">
+        <button className="btn-back" onClick={onClose}>&larr; Voltar</button>
+        <h2 className="tree-view-title">{name}</h2>
+        <div className="tree-view-actions">
+          <button className="btn-edit"   onClick={() => onEdit(person)}>Editar</button>
+          <button className="btn-delete" onClick={() => {
+            if (window.confirm('Eliminar ' + name + '?')) onDelete(person.id)
+          }}>Eliminar</button>
+        </div>
+      </div>
+
+      <div className="tree-view-content">
+        <div className="person-profile-panel">
+          <div className="profile-photo-large">
+            {person.photo ? (
+              <img src={`https://www.perelhalhistoria.pt/foto/${person.photo}`} alt={name} />
+            ) : (
+              <div className="profile-photo-placeholder">
+                <span className={'gender-icon-large gender-' + (person.gender === 'F' ? 'f' : 'm')}>
+                  {person.gender === 'F' ? '\u2640' : '\u2642'}
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="profile-name-section">
+            <h3 className="profile-name">{person.name}</h3>
+            <h4 className="profile-surname">{person.surname}</h4>
+            {person.alcunha && (
+              <p className="profile-alcunha">{person.alcunha}</p>
+            )}
+          </div>
+          <div className="profile-details">
+            {person.birthDate && (
+              <div className="detail-item"><strong>Nascimento:</strong> {formatDate(person.birthDate)}{person.birthPlace ? ' - ' + person.birthPlace : ''}</div>
+            )}
+            {person.baptismDate && (
+              <div className="detail-item"><strong>Batismo:</strong> {formatDate(person.baptismDate)}</div>
+            )}
+            {person.marriageDate && (
+              <div className="detail-item"><strong>Casamento:</strong> {formatDate(person.marriageDate)}{person.marriagePlace ? ' - ' + person.marriagePlace : ''}</div>
+            )}
+            {person.deathDate && (
+              <div className="detail-item"><strong>Falecimento:</strong> {formatDate(person.deathDate)}{person.deathPlace ? ' - ' + person.deathPlace : ''}</div>
+            )}
+            {person.deathCause && (
+              <div className="detail-item"><strong>Causa:</strong> {person.deathCause}</div>
+            )}
+            {father && (
+              <div className="detail-item"><strong>Pai:</strong> <button className="link-btn" onClick={() => onNavigate(father)}>{fullName(father)}</button></div>
+            )}
+            {mother && (
+              <div className="detail-item"><strong>Mãe:</strong> <button className="link-btn" onClick={() => onNavigate(mother)}>{fullName(mother)}</button></div>
+            )}
+            {spouse && (
+              <div className="detail-item"><strong>Cônjuge:</strong> <button className="link-btn" onClick={() => onNavigate(spouse)}>{fullName(spouse)}</button></div>
+            )}
+            {children.length > 0 && (
+              <div className="detail-item"><strong>Filhos ({children.length}):</strong> {children.map((c, i) => <span key={c.id}><button className="link-btn" onClick={() => onNavigate(c)}>{fullName(c)}</button>{i < children.length - 1 ? ', ' : ''}</span>)}</div>
+            )}
+            {person.notes && (
+              <div className="detail-item"><strong>Notas:</strong> {person.notes}</div>
+            )}
+          </div>
+        </div>
+
+        <div className="tree-diagram-panel">
+
+        {/* Grandparents */}
+        {hasGP && (
+          <div className="tree-row grandparents-row">
+            <div className="tree-branch">
+              <PersonNode person={patGrandfather} onClick={onNavigate} label={'Av\u00f4 paterno'} />
+              <PersonNode person={patGrandmother} onClick={onNavigate} label={'Av\u00f3 paterna'} />
+            </div>
+            <div className="tree-branch-spacer" />
+            <div className="tree-branch">
+              <PersonNode person={matGrandfather} onClick={onNavigate} label={'Av\u00f4 materno'} />
+              <PersonNode person={matGrandmother} onClick={onNavigate} label={'Av\u00f3 materna'} />
+            </div>
+          </div>
+        )}
+
+        {hasGP && (father || mother) && (
+          <div className="tree-connector-row"><div className="connector-line" /></div>
+        )}
+
+        {/* Parents */}
+        {(father || mother) && (
+          <div className="tree-row parents-row">
+            <PersonNode person={father} onClick={onNavigate} label="Pai" />
+            <div className="parents-spacer" />
+            <PersonNode person={mother} onClick={onNavigate} label={'M\u00e3e'} />
+          </div>
+        )}
+
+        {(father || mother) && (
+          <div className="tree-connector-row"><div className="connector-line" /></div>
+        )}
+
+        {/* Focus + Spouse */}
+        <div className="tree-row focus-row">
+          <PersonNode person={person} isFocus label="(foco)" />
+          {spouse && (
+            <>
+              <div className="spouse-connector">&mdash;</div>
+              <PersonNode person={spouse} onClick={onNavigate} label={'C\u00f4njuge'} />
+            </>
+          )}
+        </div>
+
+        {children.length > 0 && (
+          <div className="tree-connector-row"><div className="connector-line" /></div>
+        )}
+
+        {/* Children */}
+        {children.length > 0 && (
+          <div className="tree-row children-row">
+            {children.map(child => (
+              <PersonNode
+                key={child.id}
+                person={child}
+                onClick={onNavigate}
+                label={child.gender === 'F' ? 'Filha' : 'Filho'}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Detail panel */}
+      <div className="focus-details">
+        <h3 className="focus-details-name">{name}</h3>
+        <div className="details-grid">
+
+          {person.birthDate && (
+            <div className="detail-item">
+              <strong>Nascimento:</strong>{' '}
+              {formatDate(person.birthDate)}
+              {person.birthPlace ? ' \u2014 ' + person.birthPlace : ''}
+            </div>
+          )}
+          {person.baptismDate && (
+            <div className="detail-item">
+              <strong>Batismo:</strong> {formatDate(person.baptismDate)}
+            </div>
+          )}
+          {person.marriageDate && (
+            <div className="detail-item">
+              <strong>Casamento:</strong>{' '}
+              {formatDate(person.marriageDate)}
+              {person.marriagePlace ? ' \u2014 ' + person.marriagePlace : ''}
+            </div>
+          )}
+          {person.deathDate && (
+            <div className="detail-item">
+              <strong>Falecimento:</strong>{' '}
+              {formatDate(person.deathDate)}
+              {person.deathPlace ? ' \u2014 ' + person.deathPlace : ''}
+            </div>
+          )}
+          {person.alcunha && (
+            <div className="detail-item">
+              <strong>Alcunha:</strong> {'\u201c' + person.alcunha + '\u201d'}
+            </div>
+          )}
+          {person.deathCause && (
+            <div className="detail-item">
+              <strong>Causa morte:</strong> {person.deathCause}
+            </div>
+          )}
+          {father && (
+            <div className="detail-item">
+              <strong>Pai:</strong>{' '}
+              <button className="link-btn" onClick={() => onNavigate(father)}>
+                {fullName(father)}
+              </button>
+            </div>
+          )}
+          {mother && (
+            <div className="detail-item">
+              <strong>{'M\u00e3e:'}</strong>{' '}
+              <button className="link-btn" onClick={() => onNavigate(mother)}>
+                {fullName(mother)}
+              </button>
+            </div>
+          )}
+          {spouse && (
+            <div className="detail-item">
+              <strong>{'C\u00f4njuge:'}</strong>{' '}
+              <button className="link-btn" onClick={() => onNavigate(spouse)}>
+                {fullName(spouse)}
+              </button>
+            </div>
+          )}
+          {children.length > 0 && (
+            <div className="detail-item detail-children">
+              <strong>{'Filhos (' + children.length + '):'}</strong>{' '}
+              {children.map((child, i) => (
+                <span key={child.id}>
+                  <button className="link-btn" onClick={() => onNavigate(child)}>
+                    {fullName(child)}
+                  </button>
+                  {i < children.length - 1 ? ', ' : ''}
+                </span>
+              ))}
+            </div>
+          )}
+          {person.notes && (
+            <div className="detail-item detail-notes">
+              <strong>Notas:</strong> {person.notes}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ---- GenealogyTree: main component ----------------------------------------
+
+function GenealogyTree({
+  people,
+  relationships,
+  selectedPerson,
+  onSelectPerson,
+  onDeletePerson,
+  onEditPerson,
+}) {
+  const [searchTerm,       setSearchTerm]       = useState('')
+  const [filterGender,     setFilterGender]     = useState('all')
+  const [treeViewPersonId, setTreeViewPersonId] = useState(null)
+
+  // Derive tree-view person from the live array so it stays fresh after edits
+  const treeViewPerson = treeViewPersonId
+    ? people.find(p => p.id === treeViewPersonId) || null
+    : null
+
+  // If the viewed person was deleted, fall back to the list
+  useEffect(() => {
+    if (treeViewPersonId && !treeViewPerson) setTreeViewPersonId(null)
+  }, [treeViewPersonId, treeViewPerson])
+
+  const filteredPeople = useMemo(() => {
+    return people.filter(person => {
+      const name          = fullName(person).toLowerCase()
+      const matchesSearch = name.includes(searchTerm.toLowerCase())
+      const matchesGender = filterGender === 'all' || person.gender === filterGender
+      return matchesSearch && matchesGender
+    })
+  }, [people, searchTerm, filterGender])
+
+  const getPersonName = (id) => {
+    if (!id) return null
+    const p = people.find(x => x.id === id)
+    return p ? fullName(p) : null
+  }
+
+  const formatDate = (d) => d ? new Date(d).toLocaleDateString('pt-PT') : null
+
+  const openTree = (person) => {
+    setTreeViewPersonId(person.id)
+    onSelectPerson(person)
+  }
+
+  const handleNavigate = (person) => {
+    setTreeViewPersonId(person.id)
+    onSelectPerson(person)
+  }
+
+  const handleDeleteFromTree = (id) => {
+    onDeletePerson(id)
+    setTreeViewPersonId(null)
+  }
+
+  // Tree view
+  if (treeViewPerson) {
+    return (
+      <div className="genealogy-tree">
+        <FamilyTreeView
+          person={treeViewPerson}
+          people={people}
+          onNavigate={handleNavigate}
+          onEdit={onEditPerson}
+          onDelete={handleDeleteFromTree}
+          onClose={() => setTreeViewPersonId(null)}
+        />
+      </div>
+    )
+  }
+
+  // Grid / list view
+  return (
+    <div className="genealogy-tree">
+      <div className="tree-controls">
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="Procurar por nome ou apelido..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="search-input"
+          />
+        </div>
+
+        <div className="filter-box">
+          <select
+            value={filterGender}
+            onChange={(e) => setFilterGender(e.target.value)}
+            className="filter-select"
+          >
+            <option value="all">Todos</option>
+            <option value="M">Homens</option>
+            <option value="F">Mulheres</option>
+          </select>
+        </div>
+
+        <div className="info-box">
+          <p>Total: <strong>{filteredPeople.length}</strong> pessoa(s)</p>
+        </div>
+      </div>
+
+      <div className="tree-container">
+        {filteredPeople.length === 0 ? (
+          <div className="empty-state">
+            <p>Nenhuma pessoa encontrada.</p>
+          </div>
+        ) : (
+          <div className="people-grid">
+            {filteredPeople.map(person => {
+              const name       = fullName(person)
+              const fatherName = getPersonName(person.fatherId)
+              const motherName = getPersonName(person.motherId)
+              const spouseName = getPersonName(person.spouseId)
+              const birthYear  = person.birthDate ? new Date(person.birthDate).getFullYear() : null
+              const deathYear  = person.deathDate ? new Date(person.deathDate).getFullYear() : null
+
+              return (
+                <div
+                  key={person.id}
+                  className={'person-card' + (selectedPerson?.id === person.id ? ' selected' : '')}
+                  onClick={() => openTree(person)}
+                  title="Clicar para ver a arvore genealogica"
+                >
+                  <div className="person-card-content">
+                    {person.photo ? (
+                      <div className="person-photo-circle">
+                        <img src={`https://www.perelhalhistoria.pt/foto/${person.photo}`} alt={name} />
+                      </div>
+                    ) : (
+                      <div className="person-photo-circle person-photo-placeholder">
+                        <span className={'gender-icon gender-' + (person.gender === 'F' ? 'f' : 'm')}>
+                          {person.gender === 'F' ? '\u2640' : '\u2642'}
+                        </span>
+                      </div>
+                    )}
+                    <div className="person-info">
+                      <div className="person-name-row">
+                        <span className="person-first-name">{person.name}</span>
+                      </div>
+                      <div className="person-surname-row">
+                        <span className="person-surname">{person.surname}</span>
+                      </div>
+                      {person.alcunha && (
+                        <div className="person-alcunha-row">
+                          <span className="person-alcunha">{person.alcunha}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="person-details">
+                    {person.birthDate && (
+                      <p>
+                        <span className="detail-label">Nasc.:</span>{' '}
+                        {formatDate(person.birthDate)}
+                      </p>
+                    )}
+                    {person.marriageDate && (
+                      <p>
+                        <span className="detail-label">Casam.:</span>{' '}
+                        {formatDate(person.marriageDate)}
+                      </p>
+                    )}
+                    {person.deathDate && (
+                      <p>
+                        <span className="detail-label">Falec.:</span>{' '}
+                        {formatDate(person.deathDate)}
+                      </p>
+                    )}
+                    {fatherName && (
+                      <p>
+                        <span className="detail-label">Pai:</span>{' '}
+                        {fatherName}
+                      </p>
+                    )}
+                    {motherName && (
+                      <p>
+                        <span className="detail-label">{'M\u00e3e:'}</span>{' '}
+                        {motherName}
+                      </p>
+                    )}
+                    {spouseName && (
+                      <p>
+                        <span className="detail-label">{'C\u00f4njuge:'}</span>{' '}
+                        {spouseName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="person-actions">
+                    <button
+                      className="btn-tree"
+                      onClick={(e) => { e.stopPropagation(); openTree(person) }}
+                    >
+                      Ver Arvore
+                    </button>
+                    <button
+                      className="btn-edit"
+                      onClick={(e) => { e.stopPropagation(); onEditPerson(person) }}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      className="btn-delete"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        if (window.confirm('Eliminar ' + name + '?')) onDeletePerson(person.id)
+                      }}
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default GenealogyTree

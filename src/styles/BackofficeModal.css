@@ -1,0 +1,235 @@
+.bo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+.bo-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 680px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s var(--ios-transition);
+}
+
+.bo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.bo-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bo-close {
+  background: var(--bg-grouped);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background 0.2s;
+}
+
+.bo-close:hover {
+  background: var(--border-color);
+  color: var(--text-dark);
+}
+
+.bo-form {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bo-section {
+  border: 1px solid var(--separator);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin: 0;
+}
+
+.bo-section legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  padding: 0 0.5rem;
+}
+
+.bo-form label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+  margin-top: 0.6rem;
+}
+
+.bo-form input,
+.bo-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bo-form input:focus,
+.bo-form textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(88, 155, 103, 0.1);
+  background: #ffffff;
+}
+
+.bo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.bo-card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.bo-card-label {
+  flex-shrink: 0;
+  width: 140px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bo-card-row input {
+  flex: 1;
+}
+
+.bo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--separator);
+}
+
+.bo-btn-cancel {
+  padding: 0.65rem 1.2rem;
+  background: var(--bg-grouped);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 44px;
+  transition: background 0.2s;
+}
+
+.bo-btn-cancel:hover {
+  background: var(--border-color);
+}
+
+.bo-btn-save {
+  padding: 0.65rem 1.5rem;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.25s var(--ios-transition);
+  min-height: 44px;
+}
+
+.bo-btn-save:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.bo-img-preview {
+  height: 40px;
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.bo-img-preview-small {
+  height: 28px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.upload-status {
+  font-size: 0.75rem;
+  color: var(--warning-color);
+  font-weight: 600;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+@media (max-width: 768px) {
+  .bo-row {
+    grid-template-columns: 1fr;
+  }
+  .bo-card-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bo-card-label {
+    width: auto;
+  }
+}

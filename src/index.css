@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Paleta fornecida pelo utilizador */
+  --palette-orange: #e28437;
+  --palette-orange-dark: #c86b24; /* Contraste melhorado para botões/texto */
+  --palette-green: #589b67;
+  --palette-green-dark: #3f784b;
+  --palette-purple: #8a68a0;
+  --palette-purple-dark: #6e4c84;
+  --palette-gray: #c7c6c6;
+  --palette-gray-dark: #8c8b8b;
+
+  /* Mapeamento Semântico */
+  --primary-color: var(--palette-green);
+  --primary-dark: var(--palette-green-dark);
+  --primary-light: #7cb88a;
+  
+  --secondary-color: var(--palette-purple);
+  --secondary-dark: var(--palette-purple-dark);
+
+  --accent-color: var(--palette-orange);
+  --accent-dark: var(--palette-orange-dark);
+
+  --success-color: var(--palette-green);
+  --warning-color: var(--palette-orange);
+  --danger-color: #d32f2f;
+
+  /* Cores de Fundo — Apple HIG White Base */
+  --bg-light: #ffffff;
+  --bg-white: #ffffff;
+  --bg-grouped: #F5F5F7;
+  --text-dark: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-muted: #86868B;
+  --border-color: var(--palette-gray);
+  --separator: rgba(0, 0, 0, 0.08);
+  
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+  --ios-radius: 12px;
+  --ios-radius-lg: 20px;
+  --ios-transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+/* App Layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+  color: white;
+  padding: 2.5rem 1rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -25%;
+  width: 150%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.header-content h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header-content .subtitle {
+  font-size: 1rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* Tabs Navigation – iOS segmented style */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 0.75rem 1rem;
+  background: var(--bg-white);
+  border-bottom: 0.5px solid var(--separator);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  letter-spacing: -0.01em;
+}
+
+.tab:hover {
+  color: var(--primary-dark);
+  background-color: rgba(88, 155, 103, 0.08);
+}
+
+.tab.active {
+  color: #fff;
+  background: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(88, 155, 103, 0.3);
+}
+
+/* Main Content */
+.app-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 1rem auto;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+/* Footer */
+.app-footer {
+  background-color: #1D1D1F;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: auto;
+  font-size: 0.8rem;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons */
+.btn-submit,
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--ios-radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: -0.01em;
+}
+
+.btn-submit:hover,
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(88, 155, 103, 0.3);
+}
+
+.btn-delete {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-delete:hover {
+  background: #D70015;
+  transform: scale(1.03);
+}
+
+.btn-delete-rel {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.25rem 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-delete-rel:hover {
+  transform: scale(1.2);
+}
+
+/* Forms */
+.form-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-header h2 {
+  font-size: 1.6rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.form-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--bg-white);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(88, 155, 103, 0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Messages */
+.success-message {
+  background-color: rgba(88, 155, 103, 0.1);
+  border: 1px solid rgba(88, 155, 103, 0.25);
+  color: var(--primary-dark);
+  padding: 0.85rem 1rem;
+  border-radius: var(--ios-radius);
+  margin-bottom: 1.25rem;
+  animation: slideDown 0.3s ease;
+  font-weight: 500;
+}
+
+.warning-message {
+  background-color: rgba(226, 132, 55, 0.1);
+  border: 1px solid rgba(226, 132, 55, 0.25);
+  color: var(--accent-dark);
+  padding: 0.85rem 1rem;
+  border-radius: var(--ios-radius);
+  margin-bottom: 1.25rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.empty-text {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Info boxes */
+.form-info {
+  background: rgba(88, 155, 103, 0.06);
+  padding: 1.25rem;
+  border-radius: var(--ios-radius);
+  margin-top: 1.5rem;
+  border: 0.5px solid rgba(88, 155, 103, 0.15);
+}
+
+.form-info h3 {
+  color: var(--primary-dark);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.form-info ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.form-info li {
+  padding: 0.4rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.form-info li:before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Inline HeroIcons */
+.icon-inline {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.icon-inline-lg {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.3em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.icon-stat {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary-color);
+}
+
+.icon-upload {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .app-content {
+    margin: 0.75rem auto;
+  }
+
+  .tabs {
+    gap: 0.35rem;
+    padding: 0.6rem 0.5rem;
+  }
+
+  .tab {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Profile Details Styling */
+.profile-details {
+  border-top: 0.5px solid var(--separator);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-divider {
+  height: 0.5px;
+  background-color: var(--separator);
+  margin: 0.5rem 0;
+  width: 100%;
+}

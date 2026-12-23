@@ -1,0 +1,494 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BirthYearBrowser – Browse people by birth year
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.byb-section {
+  margin-top: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--separator);
+}
+
+/* ── Hero Icon sizing ─────────────────────────────────────────────────── */
+
+.byb-hero-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+.byb-prompt-hero-icon {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.2;
+  color: var(--text-muted);
+  opacity: 0.5;
+  animation: byb-float 3s ease-in-out infinite;
+}
+
+.byb-no-years-icon {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.2;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.byb-date-icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.byb-arrow-icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.byb-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.byb-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.byb-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.01em;
+}
+
+.byb-header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── Year Selector ──────────────────────────────────────────────────────── */
+
+.byb-year-selector {
+  padding: 0.75rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.byb-decade-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+  padding-bottom: 4px;
+}
+
+.byb-decade-nav::-webkit-scrollbar {
+  height: 4px;
+}
+.byb-decade-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.byb-decade-nav::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.byb-decade-btn {
+  background: #ffffff;
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.25s var(--ios-transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 36px;
+}
+
+.byb-decade-btn:hover {
+  background: rgba(88, 155, 103, 0.08);
+  border-color: var(--primary-light);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.byb-decade-btn.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(88, 155, 103, 0.25);
+}
+
+.byb-year-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  animation: byb-fadeIn 0.3s ease;
+}
+
+@keyframes byb-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.byb-year-pill {
+  background: #ffffff;
+  border: 1px solid var(--separator);
+  border-radius: 20px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s var(--ios-transition);
+  position: relative;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.byb-year-pill:hover {
+  background: rgba(88, 155, 103, 0.08);
+  border-color: var(--primary-light);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.byb-year-pill.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(88, 155, 103, 0.25);
+}
+
+.byb-year-pill .byb-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.06);
+  border-radius: 10px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+  padding: 0 4px;
+}
+
+.byb-year-pill.active .byb-count {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ── No years available ─────────────────────────────────────────────────── */
+.byb-no-years {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  gap: 0.5rem;
+}
+
+/* ── Results Modal ──────────────────────────────────────────────────────── */
+
+.byb-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.byb-results-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  animation: byb-fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.byb-results-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--separator);
+  flex-shrink: 0;
+}
+
+.byb-results-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.byb-person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.byb-person-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--separator);
+  cursor: pointer;
+  transition: all 0.25s var(--ios-transition);
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+}
+
+.byb-person-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  transition: background 0.2s ease;
+}
+
+.byb-person-card.gender-m::before {
+  background: var(--primary-color);
+}
+
+.byb-person-card.gender-f::before {
+  background: var(--secondary-color);
+}
+
+.byb-person-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 12px rgba(88, 155, 103, 0.1);
+  transform: translateX(3px);
+}
+
+.byb-person-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.byb-person-avatar.gender-m {
+  background: linear-gradient(135deg, rgba(88, 155, 103, 0.12), rgba(88, 155, 103, 0.25));
+  color: var(--primary-dark);
+}
+
+.byb-person-avatar.gender-f {
+  background: linear-gradient(135deg, rgba(138, 104, 160, 0.12), rgba(138, 104, 160, 0.25));
+  color: var(--secondary-dark);
+}
+
+.byb-person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.byb-person-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.byb-person-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.byb-person-alcunha {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--secondary-dark);
+  font-size: 0.8rem;
+}
+
+.byb-person-parents {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.byb-parent-label {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.byb-person-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.byb-date-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.byb-date-tag.birth {
+  background: rgba(88, 155, 103, 0.08);
+  color: var(--primary-dark);
+  border: 1px solid rgba(88, 155, 103, 0.2);
+}
+
+.byb-date-tag.marriage {
+  background: rgba(138, 104, 160, 0.08);
+  color: var(--secondary-dark);
+  border: 1px solid rgba(138, 104, 160, 0.2);
+}
+
+.byb-date-tag.death {
+  background: var(--bg-grouped);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.byb-view-tree-arrow {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.byb-person-card:hover .byb-view-tree-arrow {
+  color: var(--primary-color);
+  transform: translateX(3px);
+}
+
+/* ── Prompt State ──────────────────────────────────────────────────────── */
+
+.byb-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+@keyframes byb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ── Back-to-BYB button (shown in tree topbar) ─────────────────────────── */
+
+.byb-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--palette-orange), var(--palette-orange-dark));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(226, 132, 55, 0.25);
+}
+
+.byb-back-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(226, 132, 55, 0.35);
+}
+
+.byb-back-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .byb-section {
+    border-radius: 12px;
+  }
+
+  .byb-header {
+    padding: 1rem 1rem 0.5rem;
+  }
+
+  .byb-year-selector {
+    padding: 0.5rem 1rem 0.75rem;
+  }
+
+  .byb-results {
+    padding: 0 1rem 1rem;
+  }
+
+  .byb-person-card {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .byb-person-dates {
+    gap: 0.3rem;
+  }
+}

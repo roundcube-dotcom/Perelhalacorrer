@@ -1,0 +1,180 @@
+/* Statistics.css */
+.stat-page {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #333;
+}
+
+.stat-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.stat-header h1 {
+  font-size: 2.2rem;
+  color: #589b67; /* Theme color from genealogy tree */
+  margin-bottom: 0.5rem;
+}
+
+.stat-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.stat-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-kpi-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.stat-kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #589b67;
+  margin-bottom: 0.5rem;
+}
+
+.stat-kpi-label {
+  font-size: 0.95rem;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Charts Grid */
+.stat-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.stat-chart-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-chart-container.full-width {
+  grid-column: 1 / -1;
+}
+
+.stat-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stat-chart-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Card-level controls wrapper */
+.stat-chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Card-level century/month filters */
+.stat-card-filters {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.stat-filter-select {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  font-size: 0.78rem;
+  color: #555;
+  outline: none;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 140px;
+  transition: border-color 0.2s;
+}
+
+.stat-filter-select:hover {
+  border-color: #589b67;
+}
+
+.stat-filter-select:focus {
+  border-color: #589b67;
+  box-shadow: 0 0 0 2px rgba(88, 155, 103, 0.12);
+}
+
+.stat-chart-select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  font-size: 0.9rem;
+  color: #555;
+  outline: none;
+  cursor: pointer;
+}
+
+.stat-chart-select:hover {
+  border-color: #589b67;
+}
+
+.stat-chart-wrapper {
+  flex: 1;
+  min-height: 300px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .stat-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .stat-chart-controls {
+    width: 100%;
+  }
+  .stat-card-filters {
+    width: 100%;
+  }
+  .stat-filter-select {
+    flex: 1;
+    max-width: none;
+  }
+}
